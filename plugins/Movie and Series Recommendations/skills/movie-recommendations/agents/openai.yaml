@@ -1,0 +1,8 @@
+interface:
+  display_name: Movie and Series Recommendations
+  short_description: Find 10 movies by default, or TV series on request
+  default_prompt: Use $movie-recommendations to find ten movies I might enjoy.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,23 @@
+{
+  "apps": "./.app.json",
+  "interface": {
+    "category": "Entertainment",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": "Find ten movies I might enjoy using my Movie Ratings preferences.",
+    "developerName": "Robert Wares",
+    "displayName": "Movie and Series Recommendations",
+    "logo": "./assets/icon.svg",
+    "shortDescription": "Personal movie and TV picks",
+    "longDescription": "Personalized movie and TV recommendations using live Google Drive ratings, preferences, exclusions, and an editable response template.",
+    "capabilities": []
+  },
+  "name": "movie-and-series-recommendations",
+  "version": "1.5.2",
+  "description": "Personalized movie and TV recommendations using live Google Drive ratings, preferences, exclusions, and an editable response template.",
+  "author": {
+    "name": "Robert Wares",
+    "email": "bobwares@gmail.com"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

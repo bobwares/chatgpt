@@ -1,0 +1,80 @@
+<div id="{{ROOT_ID}}" class="viz-dotted-background">
+  <style>
+    #{{ROOT_ID}} { color-scheme: light dark; }
+    #{{ROOT_ID}} .rating-form {
+      --rating-surface: light-dark(#ffffff, #202123);
+      --rating-text: light-dark(#202123, #eeeeef);
+      --rating-muted: light-dark(#5c6169, #b6bbc3);
+      --rating-border: light-dark(#ccd1d8, #50545c);
+      --rating-active: light-dark(#202123, #eeeeef);
+      --rating-active-text: light-dark(#ffffff, #202123);
+      color: var(--rating-text); background: var(--rating-surface);
+      border: 1px solid var(--rating-border); border-radius: 12px;
+      padding: 18px; font: inherit;
+    }
+    #{{ROOT_ID}} fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    #{{ROOT_ID}} legend { font-weight: 500; padding: 0; margin-bottom: 12px; }
+    #{{ROOT_ID}} .choices { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    #{{ROOT_ID}} .choice { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; white-space: nowrap; }
+    #{{ROOT_ID}} input { margin: 0; accent-color: var(--rating-active); width: 17px; height: 17px; }
+    #{{ROOT_ID}} .review-label { display: block; font-weight: 500; margin: 16px 0 8px; }
+    #{{ROOT_ID}} textarea { box-sizing: border-box; display: block; width: 100%; min-width: 0; resize: vertical; font: inherit; color: var(--rating-text); background: var(--rating-surface); border: 1px solid var(--rating-border); border-radius: 8px; padding: 10px; }
+    #{{ROOT_ID}} textarea::placeholder { color: var(--rating-muted); }
+    #{{ROOT_ID}} .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+    #{{ROOT_ID}} button { font: inherit; padding: 10px 20px; border: 1px solid var(--rating-active); border-radius: 8px; background: var(--rating-active); color: var(--rating-active-text); }
+    #{{ROOT_ID}} button:disabled { opacity: .4; cursor: default; }
+    #{{ROOT_ID}} output { color: var(--rating-muted); overflow-wrap: anywhere; }
+  </style>
+  <form class="rating-form" aria-label="Demo rating and review for {{TITLE}} ({{YEAR}})">
+    <fieldset>
+      <legend>Rate {{TITLE}} ({{YEAR}})</legend>
+      <div class="choices">
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Not rated" checked>Not rated</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Great">Great</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Good">Good</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="OK">OK</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Poor">Poor</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Bad">Bad</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Bomb">Bomb</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="No">No</label>
+        <label class="choice cursor-interaction"><input type="radio" name="{{ROOT_ID}}-rating" value="Future">Future</label>
+      </div>
+    </fieldset>
+    <label class="review-label" for="{{ROOT_ID}}-review">Your review</label>
+    <textarea id="{{ROOT_ID}}-review" name="review" rows="4" placeholder="Write your review…"></textarea>
+    <div class="actions">
+      <button class="cursor-interaction" type="submit" disabled>Submit</button>
+      <output aria-live="polite">Demo only · nothing saved</output>
+    </div>
+  </form>
+  <script>
+    (() => {
+      const root = document.getElementById('{{ROOT_ID}}');
+      const form = root.querySelector('form');
+      const button = root.querySelector('button');
+      const output = root.querySelector('output');
+      const review = root.querySelector('textarea');
+      let ratingChanged = false;
+      let reviewChanged = false;
+      const update = () => {
+        const selected = form.querySelector('input:checked');
+        const hasReview = review.value.trim().length > 0;
+        button.disabled = !selected || (selected.value === 'Not rated' && !hasReview);
+        output.textContent = button.disabled ? 'Demo only · nothing saved' : 'Unsaved: ' + selected.value + (hasReview ? ' · review included' : '');
+      };
+      form.addEventListener('change', event => {
+        if (event.target.type === 'radio') ratingChanged = true;
+        update();
+      });
+      review.addEventListener('input', () => { reviewChanged = true; update(); });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const selected = form.querySelector('input:checked');
+        const preview = { rating: selected.value, rating_changed: ratingChanged, review: review.value, review_changed: reviewChanged };
+        output.textContent = 'Demo submitted: ' + preview.rating + (preview.review.trim() ? ' · review included' : '') + ' · nothing saved';
+        button.disabled = true;
+      });
+    })();
+  </script>
+</div>

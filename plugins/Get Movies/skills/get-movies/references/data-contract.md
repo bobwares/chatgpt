@@ -1,0 +1,7 @@
+# Data contract
+
+Canonical workbook: DATASET - Movie Ratings, ID `1Wo9NsbfVrlFCxeTNX5gW7ZRPHOt3WG1GEZ-dUGJgMq8`. Live layout: TEMPLATE-Movie-and-Series-Recommendations.md, ID `10_-OBV40fLgHCOvGmnWVXJpl88FJXo55`. Resolve by ID first; if unavailable, verify exact-name fallback and parents. Read actual workbook metadata and complete bounded populated ranges. Read Environment Variables, Workflow, Preferences, Movies, Series, Exclusions, Future Watch; Series Taste Profile for series. Map headers and title hyperlink IDs, never assume column positions. Read template as raw Markdown. Preserve existing settings and namespace any new Get Movies settings only with approval.
+
+Use current explicit request first, then live durable data, then route contract. Screen IMDb ID, normalized title/year, verified aliases and format; unresolved collisions block. Apply scoped non-title rules to full credits, language and other attributes. Do not send private history to public providers.
+
+Save route: Great/Good/OK/Poor/Bad/Bomb to Movies or Series; No to Exclusions; Future to Future Watch. Preserve untouched rating/review; Not rated default is not an overwrite. Map Review by live header; do not repurpose missing columns. Preserve links, formatting, formulas, timestamps and unrelated records. Deduplicate, use explicit save intent and idempotency key, read back. Log one Central-time access row with actual tabs, task, initiator, result; verify readback. No recursive audit logging. Failed logging is a blocking diagnostic for strict release.

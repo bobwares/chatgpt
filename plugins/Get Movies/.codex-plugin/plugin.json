@@ -1,0 +1,23 @@
+{
+  "apps": "./.app.json",
+  "interface": {
+    "category": "Entertainment",
+    "composerIcon": "./assets/icon.svg",
+    "defaultPrompt": "Find ten crime noir movies I might enjoy.",
+    "developerName": "Robert Wares",
+    "displayName": "Get Movies",
+    "logo": "./assets/icon.svg",
+    "longDescription": "Find and evaluate movies using a Python orchestrator, resumable ChatGPT tool bridge and deterministic structured-data audits.",
+    "shortDescription": "Audited movie and TV picks",
+    "capabilities": []
+  },
+  "name": "get-movies",
+  "version": "0.2.4",
+  "description": "Intent-driven movie discovery with a resumable Python orchestrator, full-credit verification and bounded recovery.",
+  "author": {
+    "name": "Robert Wares",
+    "email": "bobwares@gmail.com"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}
